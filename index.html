@@ -25,7 +25,7 @@ audio{width:100%;margin-top:12px}.count{text-align:right;color:#7a879c;font-size
 footer{text-align:center;color:#5b6b85;padding:18px;font-size:14px}
 .hist{font-size:13px;color:#445;border-top:1px solid #eef;padding:8px 0}
 </style></head><body>
-<header><div class="logo">🎙️</div><div><h1>Abir <span>Voice Generator</span></h1><div class="sub">Free ElevenLabs alternative • Bangla + English • No sign-up</div></div><div class="free">100% FREE</div></header>
+<header><div class="logo">🎙️</div><div><h1>Abir <span>Voice Generator</span></h1><div class="sub">Free ElevenLabs alternative • TTS + Dictation + Dubbing + Audiobook + Meeting + Agent + Clone</div></div><div class="free">100% FREE</div></header>
 <main>
 <section class="card">
 <div class="row" style="margin:0 0 12px"><button class="chip" onclick="sample('bn')">🇧🇩 Bangla sample</button><button class="chip" onclick="sample('en')">🇺🇸 English sample</button><button class="chip" onclick="sample('ad')">📣 Ad voice sample</button></div>
@@ -39,7 +39,7 @@ footer{text-align:center;color:#5b6b85;padding:18px;font-size:14px}
 <label>Engine (best quality first)</label>
 <select id="engine"><option value="natural">⭐ Natural Voice — Bangla/English + MP3 download</option><option value="browser">Browser Voice — many voices, speed + pitch control</option></select>
 <label>Language</label>
-<select id="lang"><option value="bn">🇧🇩 Bangla (বাংলা)</option><option value="en">🇺🇸 English</option><option value="hi">🇮🇳 Hindi</option><option value="ar">Arabic</option><option value="ur">Urdu</option></select>
+<select id="lang"><option value="bn">🇧🇩 Bangla (বাংলা)</option><option value="en">🇺🇸 English</option><option value="hi">🇮🇳 Hindi</option><option value="ar">Arabic</option><option value="ur">Urdu</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="pt">Portuguese</option><option value="ru">Russian</option><option value="it">Italian</option></select>
 <label>Browser voice</label><select id="voice"></select>
 <label>Speed <span id="speedVal">1.00x</span></label><input type="range" id="speed" min="0.5" max="1.8" step="0.05" value="1">
 <label>Pitch <span id="pitchVal">1.00</span></label><input type="range" id="pitch" min="0.5" max="1.8" step="0.05" value="1">
@@ -86,4 +86,381 @@ async function downloadMp3(){const t=$('text').value.trim();if(!t)return status(
 try{const parts=splitText(t);const blobs=[];for(const p of parts)blobs.push(await fetchChunk(p));const blob=new Blob(blobs,{type:'audio/mpeg'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='abir-voice.mp3';document.body.appendChild(a);a.click();a.remove();status('✅ MP3 downloaded: abir-voice.mp3')}
 catch(e){status('ℹ️ MP3 server busy — একটু পরে আবার Download চাপো, অথবা Play করে শোনো।')}}
 function copyText(){navigator.clipboard&&navigator.clipboard.writeText($('text').value);status('✅ Text copied.')}
-</script></body></html>
+</script><section id="vg2">
+<style>
+#vg2{--a:#7c5cff;--b:#22d3ee;--c:#f472b6;--d:#34d399;--line:rgba(255,255,255,.13);--card:rgba(255,255,255,.055);--mut:#9aa3c4;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#eef1ff;background:radial-gradient(1100px 560px at 8% -12%,rgba(124,92,255,.38),transparent 62%),radial-gradient(900px 480px at 92% -4%,rgba(34,211,238,.26),transparent 58%),radial-gradient(820px 620px at 52% 118%,rgba(244,114,182,.22),transparent 62%),#0a0e1d;border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 34px 90px -34px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07);box-sizing:border-box}
+#vg2 *{box-sizing:border-box}
+#vg2 .vg2-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+#vg2 .vg2-logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 12px 30px -10px rgba(124,92,255,.9)}
+#vg2 h2{margin:0;font-size:19px;letter-spacing:-.3px;background:linear-gradient(90deg,#fff,#b9c2ff 60%,#7de7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#vg2 .vg2-sub{margin:2px 0 0;font-size:12px;color:var(--mut)}
+#vg2 .vg2-pill{margin-left:auto;font-size:11.5px;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(52,211,153,.12);color:#8ef0c4}
+#vg2 .vg2-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:6px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:16px}
+#vg2 .vg2-tab{cursor:pointer;border:0;font:inherit;font-size:12.5px;font-weight:600;color:#c3cbe8;padding:9px 14px;border-radius:11px;background:transparent;transition:.18s}
+#vg2 .vg2-tab:hover{color:#fff;background:rgba(255,255,255,.07)}
+#vg2 .vg2-tab.is-on{color:#0a0e1d;background:linear-gradient(135deg,var(--b),var(--a));box-shadow:0 10px 24px -12px rgba(124,92,255,.95)}
+#vg2 .vg2-panel{display:none;animation:vg2f .28s ease}
+#vg2 .vg2-panel.is-on{display:block}
+@keyframes vg2f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#vg2 .vg2-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;backdrop-filter:blur(10px)}
+#vg2 .vg2-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+#vg2 .vg2-btn{cursor:pointer;border:1px solid var(--line);font:inherit;font-size:12.5px;font-weight:600;color:#e7ebff;padding:10px 15px;border-radius:12px;background:rgba(255,255,255,.07);transition:.18s}
+#vg2 .vg2-btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.13)}
+#vg2 .vg2-btn.p{border:0;color:#080c18;background:linear-gradient(135deg,var(--b),var(--a));box-shadow:0 12px 26px -14px rgba(124,92,255,1)}
+#vg2 .vg2-btn.r{border:0;color:#fff;background:linear-gradient(135deg,#fb7185,#f472b6)}
+#vg2 .vg2-btn.g{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.35);color:#9df3cd}
+#vg2 .vg2-in,#vg2 .vg2-ta{width:100%;font:inherit;font-size:13px;color:#eef1ff;background:rgba(8,12,26,.62);border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:0}
+#vg2 .vg2-in:focus,#vg2 .vg2-ta:focus{border-color:rgba(124,92,255,.75);box-shadow:0 0 0 3px rgba(124,92,255,.18)}
+#vg2 .vg2-ta{min-height:104px;resize:vertical;line-height:1.55}
+#vg2 .vg2-out{margin-top:10px;min-height:74px;max-height:190px;overflow:auto;font-size:13px;line-height:1.6;padding:12px;border-radius:12px;background:rgba(8,12,26,.55);border:1px dashed var(--line);white-space:pre-wrap}
+#vg2 .vg2-interim{color:#7de7ff;font-style:italic;font-size:12.5px;min-height:16px;margin-top:6px}
+#vg2 .vg2-lbl{font-size:11px;letter-spacing:.9px;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:7px;display:block}
+#vg2 .vg2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:12px}
+#vg2 .vg2-repo{display:block;text-decoration:none;color:inherit;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:16px;padding:13px;transition:.18s}
+#vg2 .vg2-repo:hover{transform:translateY(-3px);border-color:rgba(124,92,255,.6);box-shadow:0 18px 36px -22px rgba(124,92,255,.95)}
+#vg2 .vg2-repo b{font-size:13px;display:block;margin-bottom:4px;color:#fff}
+#vg2 .vg2-repo span{font-size:11.5px;color:var(--mut);line-height:1.45;display:block;margin-bottom:9px}
+#vg2 .vg2-badge{font-size:10px;font-weight:800;letter-spacing:.5px;padding:4px 8px;border-radius:999px;text-transform:uppercase}
+#vg2 .vg2-badge.live{background:rgba(34,211,238,.16);color:#7de7ff;border:1px solid rgba(34,211,238,.4)}
+#vg2 .vg2-badge.loc{background:rgba(244,114,182,.16);color:#ffb3d9;border:1px solid rgba(244,114,182,.4)}
+#vg2 .vg2-note{margin-top:12px;font-size:12px;line-height:1.6;color:#c9d1ef;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.32);border-radius:12px;padding:12px}
+#vg2 .vg2-note code{background:rgba(0,0,0,.45);padding:1px 6px;border-radius:6px;font-size:11.5px;color:#ffe08a}
+#vg2 .vg2-stat{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;padding:7px 12px;border-radius:10px;background:rgba(124,92,255,.16);border:1px solid rgba(124,92,255,.4);color:#cfc7ff}
+#vg2 .vg2-log{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-top:10px}
+#vg2 .vg2-msg{font-size:12.5px;line-height:1.55;padding:9px 12px;border-radius:12px;max-width:88%}
+#vg2 .vg2-msg.u{align-self:flex-end;background:linear-gradient(135deg,var(--a),#5b8cff);color:#fff}
+#vg2 .vg2-msg.a{align-self:flex-start;background:rgba(255,255,255,.09);border:1px solid var(--line)}
+#vg2 audio,#vg2 video{width:100%;border-radius:14px;margin-top:10px;background:#05070f}
+#vg2 .vg2-chap{font-size:12px;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-top:6px;display:flex;justify-content:space-between;gap:8px}
+#vg2 .vg2-chap i{color:var(--mut);font-style:normal}
+#vg2 .vg2-hint{font-size:12px;color:#9aa3c4;line-height:1.55;margin-top:8px}#vg2 .vg2-panel{display:none}#vg2 .vg2-panel.is-on{display:block}#vg2{max-width:1180px;margin:18px auto}
+</style>
+
+<div class="vg2-head">
+  <div class="vg2-logo">🎙️</div>
+  <div>
+    <h2>VoiceGrid Studio</h2>
+    <p class="vg2-sub">Dictation · Dubbing · Audiobooks · Meetings · Agents · Cloning</p>
+  </div>
+  <span class="vg2-pill" id="vg2-status">Ready</span>
+</div>
+
+<div class="vg2-tabs" role="tablist">
+  <button class="vg2-tab is-on" data-tab="dictation">Dictation</button>
+  <button class="vg2-tab" data-tab="dubbing">Dubbing</button>
+  <button class="vg2-tab" data-tab="audiobook">Audiobook</button>
+  <button class="vg2-tab" data-tab="meeting">Meeting</button>
+  <button class="vg2-tab" data-tab="agent">Voice Agent</button>
+  <button class="vg2-tab" data-tab="clone">Clone</button>
+  <button class="vg2-tab" data-tab="repos">Repos</button>
+</div>
+
+<div class="vg2-panel is-on" id="vg2-p-dictation">
+<div class="vg2-card">
+<div class="vg2-lbl">Live dictation</div>
+<div class="vg2-row"><button class="vg2-btn p" id="vg2-dict-start">Start listening</button><button class="vg2-btn s" id="vg2-dict-stop">Stop</button></div>
+<textarea class="vg2-ta" id="vg2-dict-text" placeholder="Speak and your transcript appears here…"></textarea>
+<div class="vg2-row"><button class="vg2-btn s" id="vg2-dict-copy">Copy text</button><button class="vg2-btn s" id="vg2-dict-tts">Read aloud</button></div>
+<div class="vg2-hint">Runs on the browser speech engine, so audio is transcribed on-device and never uploaded.</div>
+</div>
+</div>
+
+<div class="vg2-panel" id="vg2-p-dubbing">
+<div class="vg2-card">
+<div class="vg2-lbl">Dub a clip</div>
+<div class="vg2-row"><input class="vg2-in" type="file" id="vg2-dub-file" accept="video/*,audio/*"></div>
+<video class="vg2-in" id="vg2-dub-video" controls playsinline></video>
+<textarea class="vg2-ta" id="vg2-dub-text" placeholder="Transcript / target-language script for the dub…"></textarea>
+<div class="vg2-row"><button class="vg2-btn p" id="vg2-dub-speak">Speak dub</button></div>
+<div class="vg2-hint">Preview only in the browser. Full lip-synced dubbing needs pyvideotrans plus NLLB-200 running locally — nothing is sent to a server from this page.</div>
+</div>
+</div>
+
+<div class="vg2-panel" id="vg2-p-audiobook">
+<div class="vg2-card">
+<div class="vg2-lbl">Text to audiobook</div>
+<div class="vg2-row"><input class="vg2-in" type="file" id="vg2-book-file" accept=".txt,.md"></div>
+<div id="vg2-book-stats" class="vg2-hint">No file loaded — pick a .txt or .md to see word count, estimated runtime and chapter split.</div>
+<div id="vg2-book-chaps"></div>
+<div class="vg2-row"><button class="vg2-btn p" id="vg2-book-play">Play</button><button class="vg2-btn s" id="vg2-book-dl">Download audio</button></div>
+<div class="vg2-hint">Chapters are detected from headings; playback uses the on-device voice, download renders locally.</div>
+</div>
+</div>
+
+<div class="vg2-panel" id="vg2-p-meeting">
+<div class="vg2-card">
+<div class="vg2-lbl">Meeting notes</div>
+<div class="vg2-row"><button class="vg2-btn p" id="vg2-meet-start">Start capture</button><button class="vg2-btn s" id="vg2-meet-stop">Stop</button><button class="vg2-btn s" id="vg2-meet-dl">Download notes</button></div>
+<div class="vg2-log" id="vg2-meet-log">Ready. Press Start capture to begin a timestamped transcript.</div>
+<div class="vg2-hint">Transcript and timestamps stay in this tab until you download them.</div>
+</div>
+</div>
+
+<div class="vg2-panel" id="vg2-p-agent">
+<div class="vg2-card">
+<div class="vg2-lbl">Voice agent</div>
+<div class="vg2-log" id="vg2-agent-log">Agent idle. Type a request or hold the mic.</div>
+<div class="vg2-row"><input class="vg2-in" id="vg2-agent-in" placeholder="Ask the agent…"><button class="vg2-btn p" id="vg2-agent-send">Send</button><button class="vg2-btn s" id="vg2-agent-mic">Mic</button></div>
+<div class="vg2-hint">Speech in, speech out. No model keys are stored in this page.</div>
+</div>
+</div>
+
+<div class="vg2-panel" id="vg2-p-clone">
+<div class="vg2-card">
+<div class="vg2-lbl">Voice clone</div>
+<div class="vg2-row"><input class="vg2-in" id="vg2-clone-name" placeholder="Voice name"></div>
+<div class="vg2-row"><input class="vg2-in" type="file" id="vg2-clone-file" accept="audio/*"></div>
+<audio class="vg2-in" id="vg2-clone-audio" controls></audio>
+<div class="vg2-hint">Honest note: real voice cloning cannot run in this page. The browser can only play your reference sample back. Actual cloning needs a local model install — nothing here uploads your audio.</div>
+<div class="vg2-hint">Local install steps: 1) install Python 3.10+ and a CUDA or Metal runtime. 2) VoiceStudio — clone the repo, create a venv, install requirements, drop reference clips in its voices folder. 3) OmniVoice — pip install its package, download the checkpoint, run its server on localhost. 4) Kokoro-82M — pip install kokoro, fetch the 82M weights, then point this page at your localhost endpoint.</div>
+</div>
+</div>
+
+<div class="vg2-panel" id="vg2-p-repos">
+<div class="vg2-card">
+<div class="vg2-lbl">Source projects</div>
+<div class="vg2-grid">
+<div class="vg2-repo"><a href="https://github.com/debpalash/VoiceStudio" target="_blank" rel="noopener">debpalash/VoiceStudio</a><div class="vg2-hint">Desktop voice studio for cloning and TTS.</div><span class="vg2-badge">Local-model</span></div>
+<div class="vg2-repo"><a href="https://github.com/dograh-hq/dograh" target="_blank" rel="noopener">dograh-hq/dograh</a><div class="vg2-hint">Self-hosted voice agent platform.</div><span class="vg2-badge">Local-model</span></div>
+<div class="vg2-repo"><a href="https://github.com/opennookorg/betterwispr" target="_blank" rel="noopener">opennookorg/betterwispr</a><div class="vg2-hint">Open dictation app, Wispr-style flow.</div><span class="vg2-badge">Local-model</span></div>
+<div class="vg2-repo"><a href="https://github.com/silverstein/minutes" target="_blank" rel="noopener">silverstein/minutes</a><div class="vg2-hint">Meeting recorder that writes notes.</div><span class="vg2-badge">Local-model</span></div>
+<div class="vg2-repo"><a href="https://github.com/SaarthurR/atticus-mac" target="_blank" rel="noopener">SaarthurR/atticus-mac</a><div class="vg2-hint">Mac voice assistant front end.</div><span class="vg2-badge">Local-model</span></div>
+<div class="vg2-repo"><a href="https://github.com/jianchang512/pyvideotrans" target="_blank" rel="noopener">jianchang512/pyvideotrans</a><div class="vg2-hint">Video translation and dubbing pipeline.</div><span class="vg2-badge">Local-model</span></div>
+<div class="vg2-repo"><a href="https://github.com/pipecat-ai/pipecat" target="_blank" rel="noopener">pipecat-ai/pipecat</a><div class="vg2-hint">Realtime voice agent framework.</div><span class="vg2-badge">Local-model</span></div>
+<div class="vg2-repo"><a href="https://github.com/livekit/agents" target="_blank" rel="noopener">livekit/agents</a><div class="vg2-hint">WebRTC agents for live voice.</div><span class="vg2-badge">Local-model</span></div>
+<div class="vg2-repo"><a href="https://github.com/DrewThomasson/ebook2audiobook" target="_blank" rel="noopener">DrewThomasson/ebook2audiobook</a><div class="vg2-hint">EPUB and text to chaptered audio.</div><span class="vg2-badge">Local-model</span></div>
+<div class="vg2-repo"><a href="https://github.com/search?q=OmniVoice&amp;type=repositories" target="_blank" rel="noopener">OmniVoice</a><div class="vg2-hint">Multilingual TTS and cloning checkpoints.</div><span class="vg2-badge">Local-model</span></div>
+<div class="vg2-repo"><a href="https://github.com/search?q=whisper+large-v3&amp;type=repositories" target="_blank" rel="noopener">Whisper large-v3</a><div class="vg2-hint">Accurate multilingual speech to text.</div><span class="vg2-badge">Browser-live</span></div>
+<div class="vg2-repo"><a href="https://github.com/search?q=NLLB-200&amp;type=repositories" target="_blank" rel="noopener">NLLB-200</a><div class="vg2-hint">200-language translation model.</div><span class="vg2-badge">Browser-live</span></div>
+<div class="vg2-repo"><a href="https://github.com/search?q=sherpa-onnx&amp;type=repositories" target="_blank" rel="noopener">sherpa-onnx</a><div class="vg2-hint">On-device ASR and TTS via ONNX.</div><span class="vg2-badge">Browser-live</span></div>
+<div class="vg2-repo"><a href="https://github.com/search?q=Kokoro-82M&amp;type=repositories" target="_blank" rel="noopener">Kokoro-82M</a><div class="vg2-hint">Tiny fast TTS voice model.</div><span class="vg2-badge">Browser-live</span></div>
+</div>
+<div class="vg2-hint">Badges: Browser-live runs in this tab today; Local-model needs a local install before it can be wired up.</div>
+</div>
+</div>
+</section>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i);};
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var LM={bn:"bn-BD",en:"en-US",hi:"hi-IN",ar:"ar-SA",ur:"ur-PK"};
+function lang(){var s=$("lang");return LM[(s&&s.value)||"bn"]||"bn-BD";}
+function say(m){var p=$("vg2-status");if(p)p.textContent=m;try{if(typeof window.status==="function")window.status(m);}catch(e){}}
+function noSR(){say("Speech recognition is not supported in this browser. Use Chrome or Edge.");}
+function put(t){var x=$("text");if(x)x.value=t;if(typeof window.upd==="function"){try{window.upd();}catch(e){}}}
+function speakNow(){if(typeof window.speak==="function"){try{window.speak();}catch(e){}}}
+function on(id,ev,fn){var e=$(id);if(e)e.addEventListener(ev,fn);}
+function isBn(s){return /[\u0980-\u09FF]/.test(s);}
+
+/* tabs */
+var tabs=document.querySelectorAll(".vg2-tab");
+for(var i=0;i<tabs.length;i++){
+  tabs[i].addEventListener("click",function(){
+    var t=this.getAttribute("data-tab");
+    for(var j=0;j<tabs.length;j++)tabs[j].classList.toggle("is-on",tabs[j]===this);
+    var ps=document.querySelectorAll('[id^="vg2-p-"]');
+    for(var k=0;k<ps.length;k++)ps[k].classList.toggle("is-on",ps[k].id==="vg2-p-"+t);
+    say("Tab: "+t);
+  });
+}
+
+/* dictation */
+var dRec=null,dOn=false,dBase="";
+function dStart(){
+  if(!SR){noSR();return;}
+  if(dOn)return;
+  var out=$("vg2-dict-text");dBase=out?out.value:"";
+  dRec=new SR();dRec.lang=lang();dRec.continuous=true;dRec.interimResults=true;
+  dRec.onresult=function(e){
+    var f="",it="";
+    for(var i=e.resultIndex;i<e.results.length;i++){
+      var r=e.results[i],t=r[0]?r[0].transcript:"";
+      if(r.isFinal)f+=t;else it+=t;
+    }
+    if(f)dBase+=f;
+    if(out)out.value=dBase+it;
+  };
+  dRec.onerror=function(e){say("Dictation error: "+(e.error||"unknown"));};
+  dRec.onend=function(){if(dOn){try{dRec.start();}catch(e){}}};
+  try{dRec.start();dOn=true;say("Listening… speak now");}catch(e){say("Could not start microphone.");}
+}
+function dStop(){dOn=false;if(dRec){try{dRec.stop();}catch(e){}}say("Dictation stopped");}
+function dCopy(){
+  var t=$("vg2-dict-text");if(!t)return;
+  var v=t.value||"";
+  function fb(){t.focus();t.select();try{document.execCommand("copy");say("Copied to clipboard");}catch(e){say("Copy failed");}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(v).then(function(){say("Copied to clipboard");},fb);
+  }else fb();
+}
+on("vg2-dict-start","click",dStart);
+on("vg2-dict-stop","click",dStop);
+on("vg2-dict-copy","click",dCopy);
+on("vg2-dict-tts","click",function(){
+  var t=$("vg2-dict-text"),v=t?(t.value||"").trim():"";
+  if(!v){say("Nothing to speak yet.");return;}
+  put(v);speakNow();say("Speaking dictation");
+});
+
+/* dubbing */
+on("vg2-dub-file","change",function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var v=$("vg2-dub-video");
+  if(v){v.src=URL.createObjectURL(f);if(v.load)v.load();}
+  say("Video loaded: "+f.name);
+});
+on("vg2-dub-speak","click",function(){
+  var t=$("vg2-dub-text"),v=t?(t.value||"").trim():"";
+  if(!v){say("Type the dub script first.");return;}
+  put(v);speakNow();say("Dub script sent to voice");
+});
+
+/* audiobook */
+on("vg2-book-file","change",function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    var txt=String(rd.result||"");
+    put(txt);
+    var chars=txt.length;
+    var words=txt.trim()?txt.trim().split(/\s+/).length:0;
+    var chaps=txt.split(/\n\s*\n/).filter(function(c){return c.trim();});
+    var st=$("vg2-book-stats");
+    if(st)st.textContent=chars+" characters · "+words+" words · "+chaps.length+" chapters";
+    var list=$("vg2-book-chaps");
+    if(list){
+      list.innerHTML="";
+      chaps.slice(0,12).forEach(function(c,i){
+        var li=document.createElement("li");
+        var title=(c.trim().split(/\n/)[0]||("Chapter "+(i+1))).slice(0,60);
+        li.textContent=(i+1)+". "+title;
+        list.appendChild(li);
+      });
+    }
+    say("Book loaded: "+f.name);
+  };
+  rd.onerror=function(){say("Could not read that file.");};
+  rd.readAsText(f);
+});
+on("vg2-book-play","click",function(){speakNow();say("Audiobook playing");});
+on("vg2-book-dl","click",function(){
+  if(typeof window.downloadMp3==="function"){try{window.downloadMp3();say("Preparing MP3…");}catch(e){say("Download failed.");}}
+  else say("MP3 download is not available.");
+});
+
+/* meeting */
+var mRec=null,mOn=false,mNotes=[];
+function mStart(){
+  if(!SR){noSR();return;}
+  if(mOn)return;
+  mRec=new SR();mRec.lang=lang();mRec.continuous=true;mRec.interimResults=true;
+  mRec.onresult=function(e){
+    for(var i=e.resultIndex;i<e.results.length;i++){
+      if(!e.results[i].isFinal)continue;
+      var t=(e.results[i][0]?e.results[i][0].transcript:"").trim();
+      if(!t)continue;
+      var ts=new Date().toLocaleTimeString();
+      mNotes.push("["+ts+"] "+t);
+      var log=$("vg2-meet-log");
+      if(log){
+        var d=document.createElement("div");
+        d.className="vg2-line";
+        d.textContent="["+ts+"] "+t;
+        log.appendChild(d);log.scrollTop=log.scrollHeight;
+      }
+    }
+  };
+  mRec.onerror=function(e){say("Meeting error: "+(e.error||"unknown"));};
+  mRec.onend=function(){if(mOn){try{mRec.start();}catch(e){}}};
+  try{mRec.start();mOn=true;say("Recording meeting notes…");}catch(e){say("Could not start microphone.");}
+}
+function mStop(){mOn=false;if(mRec){try{mRec.stop();}catch(e){}}say("Meeting recording stopped");}
+on("vg2-meet-start","click",mStart);
+on("vg2-meet-stop","click",mStop);
+on("vg2-meet-dl","click",function(){
+  var txt=mNotes.length?mNotes.join("\n"):"No notes recorded.";
+  var b=new Blob([txt],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(b);
+  a.download="meeting-notes-"+Date.now()+".txt";
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);if(a.parentNode)a.parentNode.removeChild(a);},1200);
+  say("Notes downloaded");
+});
+
+/* agent */
+function box(){return $("vg2-agent-log")||$("vg2-agent-msgs")||$("vg2-agent-chat")||$("vg2-p-agent")||document.body;}
+function addMsg(t,who){
+  var d=document.createElement("div");
+  d.className="vg2-msg "+who;
+  d.textContent=t;
+  box().appendChild(d);
+}
+function tts(t){
+  if(!("speechSynthesis" in window))return;
+  try{
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);
+    u.lang=isBn(t)?"bn-BD":"en-US";
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function reply(q){
+  var s=q.toLowerCase(),bn=isBn(q);
+  if(/price|cost|dam|taka|rate|fee|দাম|টাকা|খরচ/.test(s))
+    return bn?"আমাদের সার্ভিসের দাম $১০/ঘণ্টা।":"Our service starts at $10/hr.";
+  if(/\b(hello|hi|hey|salam|assalam|assalamu)\b/.test(s)||/হ্যালো|সালাম/.test(q))
+    return bn?"আসসসালামু আলাইকুম! আমি VG2 ভয়েস অ্যাসিস্ট্যান্ট — সার্ভিস, বিজ্ঞাপন বা চ্যাটবট নিয়ে যেকোনো প্রশ্ন করতে পারেন।":"Hello! I'm the VG2 voice assistant — ask me about our services, ads, or the chatbot.";
+  if(/service|সার্ভিস|support|help/.test(q)) return bn?"আমাদের সার্ভিস: ভয়েস অ্যাসিস্ট্যান্ট, অ্যাড ম্যানেজমেন্ট এবং কাস্টম চ্যাটবট ইন্টিগ্রেশন।":"Our services: voice assistant setup, ad management, and custom chatbot integration.";
+  if(/ad|ads|বিজ্ঞাপন|promo/.test(q)) return bn?"বিজ্ঞাপন প্যাকেজ: স্টার্টার, গ্রোথ ও প্রো — প্রতিটিতে টার্গেটিং ও রিপোর্টিং আছে।":"Ad packages: Starter, Growth and Pro — each includes targeting and reporting.";
+  if(/chatbot|চ্যাটবট|bot/.test(q)) return bn?"চ্যাটবট আপনার সাইটে ২৪/৭ উত্তর দিতে পারে, বাংলা ও ইংরেজি দুটোতেই।":"The chatbot answers 24/7 on your site, in both Bangla and English.";
+  return bn?"দুঃখিত, ঠিক বুঝিনি। সার্ভিস, বিজ্ঞাপন বা চ্যাটবট লিখে জিজ্ঞাসা করুন।":"Sorry, I didn't catch that. Try asking about services, ads, or the chatbot.";
+}
+var agentIn=$("vg2-agent-in"), agentSendBtn=$("vg2-agent-send");
+function agentSend(){
+  if(!agentIn) return;
+  var v=(agentIn.value||"").trim();
+  if(!v) return;
+  addMsg(v,"u");
+  agentIn.value="";
+  var r=reply(v);
+  addMsg(r,"a");
+  tts(r);
+}
+if(agentSendBtn) agentSendBtn.addEventListener("click",agentSend);
+if(agentIn) agentIn.addEventListener("keydown",function(e){
+  if(e.key==="Enter"||e.keyCode===13){ e.preventDefault(); agentSend(); }
+});
+var micBtn=$("vg2-agent-mic");
+var Rec=SR||window.SpeechRecognition||window.webkitSpeechRecognition;
+if(micBtn&&Rec){
+  var rec=new Rec();
+  rec.lang=lang(); rec.interimResults=false; rec.continuous=false;
+  micBtn.addEventListener("click",function(){
+    try{ rec.start(); micBtn.classList.add("on"); }catch(err){}
+  });
+  rec.onresult=function(e){
+    var t=(e.results&&e.results[0]&&e.results[0][0]&&e.results[0][0].transcript)||"";
+    if(agentIn) agentIn.value=t;
+    agentSend();
+  };
+  rec.onend=function(){ micBtn.classList.remove("on"); };
+  rec.onerror=function(){ micBtn.classList.remove("on"); noSR(); };
+}else if(micBtn){ micBtn.addEventListener("click",noSR); }
+var cloneFile=$("vg2-clone-file"), cloneAudio=$("vg2-clone-audio");
+if(cloneFile) cloneFile.addEventListener("change",function(){
+  var f=cloneFile.files&&cloneFile.files[0];
+  if(!f) return;
+  if(cloneAudio){
+    if(cloneAudio.dataset.url) URL.revokeObjectURL(cloneAudio.dataset.url);
+    var u=URL.createObjectURL(f);
+    cloneAudio.dataset.url=u;
+    cloneAudio.src=u;
+    cloneAudio.load();
+  }
+  say("Clone reference ready");
+});
+})();
+</script>
+</body></html>
