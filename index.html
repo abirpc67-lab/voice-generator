@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abir Voice Generator — Free ElevenLabs Alternative</title>
+<meta name="description" content="Free browser voice generator. Bangla & English text to speech, voice select, speed, pitch, play and MP3 download.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236657E8'/><path d='M25 38v24M42 28v44M59 35v30M76 44v12' stroke='white' stroke-width='9' stroke-linecap='round'/></svg>">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(135deg,#F7F8FC,#EAF2FF 45%,#FFF3E8);color:#17233B}
+header{max-width:1180px;margin:auto;padding:22px;display:flex;align-items:center;gap:14px}
+.logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#6657E8,#2678F2,#12BFA5);display:grid;place-items:center;color:#fff;font-size:28px;box-shadow:0 12px 30px #6657e855}
+h1{margin:0;font-size:30px}h1 span{background:linear-gradient(90deg,#6657E8,#F15E91,#FF9A48);-webkit-background-clip:text;color:transparent}
+.sub{color:#5B6B85}.badge{margin-left:auto;background:#12BFA5;color:#fff;padding:8px 14px;border-radius:999px;font-weight:700}
+main{max-width:1180px;margin:auto;padding:10px 22px 40px;display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+.card{background:#fff;border-radius:22px;padding:22px;box-shadow:0 16px 45px #26365c18;border:1px solid #E6EBF5}
+textarea{width:100%;min-height:190px;border:2px solid #DCE6F7;border-radius:16px;padding:16px;font-size:18px;line-height:1.6;resize:vertical}
+textarea:focus{outline:3px solid #6657E833;border-color:#6657E8}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+button{border:0;border-radius:13px;padding:13px 20px;font-weight:800;cursor:pointer;font-size:15px}
+.play{background:linear-gradient(135deg,#6657E8,#2678F2);color:#fff;font-size:17px;padding:15px 30px}
+.pause{background:#FF9A48;color:#fff}.stop{background:#F15E91;color:#fff}.ghost{background:#EEF3FF;color:#26365C}.dl{background:#12BFA5;color:#fff}
+select,input[type=range]{width:100%}select{padding:12px;border-radius:12px;border:2px solid #DCE6F7;background:#fff;font-size:15px}
+label{font-weight:700;display:block;margin:16px 0 7px}.val{color:#6657E8}
+.chip{background:#F2EFFF;color:#4B3FD1;padding:8px 12px;border-radius:999px}
+#status{margin-top:14px;padding:13px;border-radius:13px;background:#F7F8FC;color:#43536E}
+.bars{display:flex;gap:5px;align-items:center;height:44px;margin-top:10px}.bar{width:7px;border-radius:99px;background:linear-gradient(#F15E91,#6657E8,#12BFA5);height:12px}
+.playing .bar{animation:b .7s infinite alternate}.bar:nth-child(2n){animation-delay:.15s}.bar:nth-child(3n){animation-delay:.3s}
+@keyframes b{to{height:42px}}
+.hist div{padding:11px;border-bottom:1px solid #EEF1F7;cursor:pointer}.hist small{color:#7A879C}
+.methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;max-width:1180px;margin:0 auto 35px;padding:0 22px}
+.method{background:#fff;border-radius:16px;padding:16px;border-top:5px solid #6657E8;box-shadow:0 10px 28px #26365c12}
+.method:nth-child(2){border-color:#12BFA5}.method:nth-child(3){border-color:#FF9A48}.method:nth-child(4){border-color:#F15E91}.method:nth-child(5){border-color:#2678F2}
+footer{text-align:center;color:#65748D;padding:25px}
+@media(max-width:820px){main{grid-template-columns:1fr}h1{font-size:24px}.badge{display:none}}
+</style></head><body>
+<header><div class="logo">🎙️</div><div><h1>Abir <span>Voice Generator</span></h1><div class="sub">Free ElevenLabs alternative • Bangla + English • No sign-up</div></div><div class="badge">100% FREE</div></header>
+<main>
+<section class="card">
+<div class="row" style="margin:0 0 12px"><button class="chip" onclick="sample('bn')">🇧🇩 Bangla sample</button><button class="chip" onclick="sample('en')">🇺🇸 English sample</button><button class="chip" onclick="sample('ad')">📣 Ad voice sample</button><span id="count" style="margin-left:auto;color:#7A879C"></span></div>
+<textarea id="text" placeholder="এখানে লেখো… / Type your text here…">আসসালামু আলাইকুম! আমি নাঈম আহমেদ আবির। Ads bring leads. AI books them.</textarea>
+<div class="bars" id="bars"></div>
+<div class="row"><button class="play" onclick="speak()">▶ Generate &amp; Play</button><button class="pause" onclick="pauseResume()">⏸ Pause / Resume</button><button class="stop" onclick="stopAll()">⏹ Stop</button><button class="dl" onclick="downloadMp3()">⬇ Download MP3</button><button class="ghost" onclick="copyText()">Copy text</button></div>
+<div id="status">Ready. Choose engine + voice, then Generate &amp; Play.</div>
+<audio id="audio" controls style="width:100%;margin-top:14px;display:none"></audio>
+</section>
+<aside class="card">
+<label>Engine (best quality first)</label>
+<select id="engine"><option value="google">⭐ Natural Voice — Bangla/English + MP3 download</option><option value="browser">Browser Voice — many voices, speed + pitch control</option></select>
+<label>Language</label>
+<select id="lang"><option value="bn">🇧🇩 Bangla (বাংলা)</option><option value="en">🇺🇸 English (US)</option><option value="en-GB">🇬🇧 English (UK)</option><option value="hi">Hindi</option><option value="ar">Arabic</option><option value="ur">Urdu</option></select>
+<label>Browser voice</label><select id="voice"></select>
+<label>Speed <span class="val" id="rateVal">1.00x</span></label><input type="range" id="rate" min="0.5" max="1.8" step="0.05" value="1">
+<label>Pitch <span class="val" id="pitchVal">1.00</span></label><input type="range" id="pitch" min="0.5" max="1.8" step="0.05" value="1">
+<label>Volume <span class="val" id="volVal">100%</span></label><input type="range" id="vol" min="0" max="1" step="0.05" value="1">
+<label>Presets</label><div class="row"><button class="chip" onclick="preset(0.9,0.9)">Deep</button><button class="chip" onclick="preset(1,1)">Natural</button><button class="chip" onclick="preset(1.15,1.2)">Energetic</button><button class="chip" onclick="preset(0.85,1.1)">Soft</button></div>
+<h3>History</h3><div class="hist" id="history"></div><button class="ghost" onclick="localStorage.removeItem('avg_hist');renderHist()">Clear history</button>
+</aside></main>
+<section class="methods">
+<div class="method"><b>Kokoro concept</b><br><small>Natural neural-voice quality target, lightweight model idea.</small></div>
+<div class="method"><b>Piper concept</b><br><small>Fast offline TTS idea — browser voice plays instantly, no server wait.</small></div>
+<div class="method"><b>edge-tts concept</b><br><small>Natural online voice + MP3 export workflow.</small></div>
+<div class="method"><b>VoiceStudio concept</b><br><small>Studio layout: text, voice, speed, pitch, history in one screen.</small></div>
+<div class="method"><b>Simpaudio concept</b><br><small>Simple one-click generate, play and download flow.</small></div>
+</section>
+<footer>Built for <b>Nayeem Ahamed Abir</b> • <a href="https://nayeemahamedabir.cv">nayeemahamedabir.cv</a><br><small>Honest limit: Browser voices depend on your device. Natural Voice MP3 works in chunks; very long text is split automatically.</small></footer>
+<script>
+const $=id=>document.getElementById(id);let voices=[],chunks=[],chunkIdx=0,playingGoogle=false;
+for(let i=0;i<28;i++){let b=document.createElement('div');b.className='bar';$('bars').appendChild(b)}
+function count(){$('count').textContent=$('text').value.length+' characters'}
+$('text').oninput=count;count();
+function sample(t){$('text').value=t=='bn'?'আসসালামু আলাইকুম! আজকের ভিডিওতে আমরা শিখবো কিভাবে AI দিয়ে ব্যবসার জন্য বেশি কাস্টমার আনা যায়।':t=='en'?'Welcome! In this video, I will show you how AI automation can bring more leads and book more appointments for your business.':'Stop losing customers after hours. Our AI chatbot replies instantly, books appointments, and follows up automatically. Start today!';$('lang').value=t=='bn'?'bn':'en';count();loadVoices()}
+function loadVoices(){voices=speechSynthesis.getVoices();let lang=$('lang').value.split('-')[0];let list=voices.filter(v=>v.lang.toLowerCase().startsWith(lang));if(!list.length)list=voices;
+$('voice').innerHTML=list.map(v=>`<option value="${voices.indexOf(v)}">${v.name} (${v.lang})${v.default?' ⭐':''}</option>`).join('')||'<option>No browser voice found</option>'}
+speechSynthesis.onvoiceschanged=loadVoices;loadVoices();$('lang').onchange=loadVoices;
+for(let id of['rate','pitch','vol']){$(id).oninput=()=>{$('rateVal').textContent=(+$('rate').value).toFixed(2)+'x';$('pitchVal').textContent=(+$('pitch').value).toFixed(2);$('volVal').textContent=Math.round($('vol').value*100)+'%';$('audio').playbackRate=+$('rate').value}}
+function preset(r,p){$('rate').value=r;$('pitch').value=p;$('rate').dispatchEvent(new Event('input'));$('pitch').dispatchEvent(new Event('input'))}
+function status(s){$('status').textContent=s}
+function saveHist(){let h=JSON.parse(localStorage.getItem('avg_hist')||'[]');h.unshift({t:$('text').value.slice(0,300),lang:$('lang').value,at:new Date().toLocaleString()});localStorage.setItem('avg_hist',JSON.stringify(h.slice(0,20)));renderHist()}
+function renderHist(){let h=JSON.parse(localStorage.getItem('avg_hist')||'[]');$('history').innerHTML=h.length?h.map((x,i)=>`<div onclick="useHist(${i})">${x.t.slice(0,90)}…<br><small>${x.lang} • ${x.at}</small></div>`).join(''):'<small>No history yet</small>'}
+function useHist(i){let h=JSON.parse(localStorage.getItem('avg_hist')||'[]');$('text').value=h[i].t;$('lang').value=h[i].lang;count();loadVoices()}
+renderHist();
+function splitText(t){let parts=t.match(/[^.!?।\n]+[.!?।]?/g)||[t],out=[],cur='';for(let p of parts){if((cur+p).length>180){if(cur)out.push(cur.trim());while(p.length>180){out.push(p.slice(0,180));p=p.slice(180)}cur=p}else cur+=p}if(cur.trim())out.push(cur.trim());return out}
+function googleUrl(t){return 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+encodeURIComponent($('lang').value)+'&q='+encodeURIComponent(t)}
+function speak(){let t=$('text').value.trim();if(!t)return status('⚠️ First write some text.');saveHist();stopAll(true);
+if($('engine').value=='google'){chunks=splitText(t);chunkIdx=0;playingGoogle=true;$('audio').style.display='block';playChunk()}
+else{let u=new SpeechSynthesisUtterance(t);let v=voices[+$('voice').value];if(v)u.voice=v;u.lang=$('lang').value;u.rate=+$('rate').value;u.pitch=+$('pitch').value;u.volume=+$('vol').value;
+u.onstart=()=>{document.body.classList.add('playing');status('🔊 Playing browser voice…')};u.onend=()=>{document.body.classList.remove('playing');status('✅ Done. Generate again or download MP3.')};u.onerror=e=>status('⚠️ Browser voice error: '+e.error+'. Try Natural Voice engine.');speechSynthesis.speak(u)}}
+function playChunk(){if(chunkIdx>=chunks.length){playingGoogle=false;document.body.classList.remove('playing');status('✅ Done. MP3 download ready below.');return}
+$('audio').src=googleUrl(chunks[chunkIdx]);$('audio').playbackRate=+$('rate').value;$('audio').volume=+$('vol').value;
+status('🔊 Playing natural voice… part '+(chunkIdx+1)+'/'+chunks.length);document.body.classList.add('playing');
+$('audio').play().catch(()=>status('⚠️ Natural voice blocked by browser/network. Try Browser Voice engine.'))}
+$('audio').onended=()=>{if(playingGoogle){chunkIdx++;playChunk()}};
+function pauseResume(){if($('engine').value=='google'){let a=$('audio');a.paused?a.play():a.pause()}else speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()}
+function stopAll(silent){speechSynthesis.cancel();playingGoogle=false;let a=$('audio');a.pause();document.body.classList.remove('playing');if(!silent)status('⏹ Stopped.')}
+async function downloadMp3(){let t=$('text').value.trim();if(!t)return status('⚠️ First write some text.');saveHist();chunks=splitText(t);
+status('⬇ Preparing MP3 ('+chunks.length+' part'+(chunks.length>1?'s':'')+')…');
+try{let blobs=[];for(let c of chunks){let r=await fetch(googleUrl(c));if(!r.ok)throw 0;blobs.push(await r.blob())}
+let blob=new Blob(blobs,{type:'audio/mpeg'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='abir-voice.mp3';a.click();status('✅ MP3 downloaded: abir-voice.mp3')}
+catch(e){window.open(googleUrl(chunks[0]),'_blank');status('ℹ️ Direct download blocked by CORS — MP3 opened in new tab. Right-click / ⋮ menu → Download. Long text: first part opened.')}}
+function copyText(){navigator.clipboard.writeText($('text').value);status('✅ Text copied.')}
+</script></body></html>
